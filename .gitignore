@@ -1,0 +1,20 @@
+.env*
+!.env.example
+.venv/
+.tools/
+.models/
+.local/
+node_modules/
+dist/
+__pycache__/
+*.db*
+*.sqlite*
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.log
+LedgerCove-source.zip
+
+# Earlier course materials kept locally
+docs/LedgerCove-course-report.docx
+docs/LedgerCove.mp4

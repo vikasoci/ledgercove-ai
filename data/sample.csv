@@ -1,0 +1,5 @@
+Date,Merchant,Amount,Account,Category,ID
+2025-02-01,Harbor Payroll,4000.00,Checking,Income,01
+2025-02-03,Park Apartments,-1280.00,Checking,Housing,02
+2025-02-05,Bay Market,-65.70,Visa,Groceries,03
+2025-02-10,Green Transit,-22.00,Visa,Transport,04
