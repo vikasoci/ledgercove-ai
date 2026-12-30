@@ -21,6 +21,20 @@ python scripts/models.py
 
 Open [LedgerCove](http://127.0.0.1:8765). On a configured Mac, double-click start.command to restart after stopping the server. Stop it with Control-C. Rebuild the frontend after editing it. The first document search builds an index and can take several seconds.
 
+## AI Steward
+
+[Recording guide](docs/Demo-guide.md) · [Example review PDF](docs/Example-Review.pdf) · [Editable documentation](docs/LedgerCove-Project-Documentation.docx)
+
+Select the 2025 Demo household → AI Steward → Annual review. For local model calls, start Ollama and run `ollama pull qwen3:1.7b`. Choose Rules for a walkthrough without an LLM. The optional priority instruction guides tool ordering within the profile. Private workspaces are excluded from this workflow.
+
+![Agent workflow](docs/Steward-Architecture.png)
+
+The LangGraph supervisor coordinates five read tools and four specialist roles. A separate posting register in data/interest-postings.csv totals $1,400 against $1,450 on the two forms. Investigate the $50 Union Bank difference, reload at the checkpoint, reopen the pending run and approve only the bank follow-up. An MCP write checks the saved decision before applying updates. Inspect Agent Lab and download PDF or CSV results.
+
+Run the stdio MCP server from the project root with `.venv/bin/python -m steward.tools`. The app launches it automatically. For optional LangSmith summaries set LANGSMITH_API_KEY and STEWARD_TRACE=1 in .env and check LANGSMITH_ENDPOINT for your region. For optional hosted inference configure NEBIUS_API_KEY and NEBIUS_MODEL. Use synthetic input only. Both external integrations remain unverified.
+
+To reproduce the live review check, run `LEDGER_DB=.local/fresh-review.db .venv/bin/python -m uvicorn main:app --port 8787` with a fresh database and an indexed demo Pinecone account. Run `cd web && npx playwright install chromium && node steward-check.mjs` in another terminal with Ollama available. This updates the example report and screenshots.
+
 ## Try the demo
 
 1. In Demo household, select 2025. The 1,512 generated rows reconcile to $24,600 net cash flow. Search Green Market in Transactions, edit a category or flag a row for review.
@@ -57,7 +71,7 @@ python benchmark.py
 (cd web && npx playwright install chromium && node check.mjs)
 ```
 
-The browser smoke test rewrites screenshots in docs. The optional recording script web/record.mjs saves .local/demo.webm when run from web. Eight automated tests include a simulated Pinecone client. A separate live browser run verified Ask Cove, side-by-side comparison and all four Pinecone configurations against 38 fixed and 54 semantic vectors. To repeat with a configured index, run node pinecone-check.mjs from web. This makes real API calls and updates the screenshot. Ollama and OpenRouter remain unverified.
+The browser smoke test rewrites screenshots in docs. The optional recording script web/record.mjs saves .local/demo.webm when run from web. Sixteen automated tests include a simulated Pinecone client. A separate live browser run verified Ask Cove, side-by-side comparison and all four Pinecone configurations against 38 fixed and 54 semantic vectors. To repeat with a configured index, run node pinecone-check.mjs from web. This makes real API calls and updates the screenshot. AI Steward was tested with Ollama. OpenRouter remains unverified.
 
 ![Pinecone live comparison](docs/Pinecone.png)
 

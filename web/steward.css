@@ -1,0 +1,173 @@
+.steward .subnav {
+  gap: 8px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.steward .subnav button {
+  padding: 10px 15px;
+  font-size: 15px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0;
+}
+.choices button,
+.past {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.choices button {
+  align-items: start;
+  flex-direction: column;
+  padding: 19px;
+  gap: 7px;
+}
+.choices .selected {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.choices svg,
+.steward .row svg {
+  color: var(--accent);
+}
+.steward small {
+  font-weight: 400;
+}
+.steward input.wide {
+  margin-top: 12px;
+}
+.steward section + section {
+  margin-top: 16px;
+}
+.steward .grid > section {
+  margin: 0;
+}
+.steward .coveCard {
+  background: #def1ea url(/coast.png) center 42% / cover;
+  color: #073e38;
+  min-height: 150px;
+}
+.steward .coveCard p {
+  color: #12403b;
+  max-width: 60%;
+}
+.steward .past {
+  padding: 14px 0;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.steward .past:hover {
+  background: var(--soft);
+}
+.steward .status,
+.file,
+.metric {
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.steward .metric {
+  background: var(--bg);
+}
+.steward .file {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  text-decoration: none;
+}
+.steward h3 {
+  font-size: 23px;
+  margin-top: 24px;
+}
+.steward progress {
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: 26px;
+}
+.steward table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+.steward th,
+.steward td {
+  text-align: right;
+  font-size: 14px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.steward th:first-child,
+.steward td:first-child {
+  text-align: left;
+}
+.steward .warning {
+  background: #fff0cf;
+  color: #814407;
+  padding: 10px;
+  border-radius: 10px;
+}
+.steward .row input,
+.steward svg {
+  flex-shrink: 0;
+}
+.steward .row {
+  align-items: start;
+}
+.steward pre {
+  max-height: 510px;
+  overflow: auto;
+}
+@media (max-width: 1150px) {
+  nav {
+    gap: 12px;
+  }
+  .bar {
+    gap: 12px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 970px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+  .bar .soft {
+    margin-left: auto;
+  }
+  nav {
+    order: 5;
+    width: 100%;
+    justify-content: space-between;
+    height: 46px;
+    overflow-x: auto;
+  }
+  nav button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 580px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  .steward .subnav button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .steward th,
+  .steward td {
+    font-size: 12px;
+  }
+  .steward .between {
+    flex-wrap: wrap;
+  }
+}

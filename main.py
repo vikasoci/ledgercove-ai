@@ -280,4 +280,8 @@ def status(create: bool = False):
     return result
 
 
+from steward.api import router as steward_router
+
+app.include_router(steward_router)
+
 app.mount("/", StaticFiles(directory="web/dist", html=True, check_dir=False))

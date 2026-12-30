@@ -36,7 +36,15 @@ import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/700.css";
 import "@fontsource/fraunces/600.css";
 import "./style.css";
-const pages = ["Overview", "Transactions", "Tax prep", "Documents", "RAG Lab"];
+import Steward from "./Steward";
+const pages = [
+  "Overview",
+  "Transactions",
+  "Tax prep",
+  "Documents",
+  "RAG Lab",
+  "AI Steward",
+];
 const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const usd = (v: number, full = false) =>
   (v / 100).toLocaleString("en-US", {
@@ -573,13 +581,44 @@ function App() {
               </select>
             </div>
           </div>
-          <button
-            onClick={() => show(page === 3 ? "Upload document" : "Import CSV")}
-          >
-            <Plus size={19} />
-            {page === 3 ? "Upload document" : "Import CSV"}
-          </button>
+          {page === 0 && eligible ? (
+            <button onClick={() => go(5)}>
+              <Sparkles size={18} />
+              Smart review
+            </button>
+          ) : (
+            page !== 5 && (
+              <button
+                onClick={() =>
+                  show(page === 3 ? "Upload document" : "Import CSV")
+                }
+              >
+                <Plus size={19} />
+                {page === 3 ? "Upload document" : "Import CSV"}
+              </button>
+            )
+          )}
         </div>
+        {page === 5 &&
+          (eligible ? (
+            <Steward cloud={settings.cloud} refresh={load} view={view} />
+          ) : (
+            <section>
+              <h2>Demo workspace only</h2>
+              <p>
+                AI Steward uses synthetic financial statements. Your private
+                records stay separate.
+              </p>
+              <button
+                onClick={() => {
+                  setSpace("demo");
+                  setYear(2025);
+                }}
+              >
+                Open 2025 demo
+              </button>
+            </section>
+          ))}
         {page === 0 && (
           <>
             <div className="grid">
